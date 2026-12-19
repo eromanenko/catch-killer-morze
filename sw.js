@@ -1,4 +1,4 @@
-const CACHE_NAME = 'catch-killer-v0.8.10';
+const CACHE_NAME = 'catch-killer-v0.9.1';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -61,17 +61,23 @@ const ASSETS_TO_CACHE = [
   './audio/marina_m.mp3',
   './audio/morgan-morze.mp3',
   './audio/nevern.mp3',
-  './audio/premium.mp4',
   './audio/nevern_dop.mp3',
   './audio/start.mp3',
   './audio/tompson.mp3',
   './audio/valdemar.mp3'
 ];
 
+// Тяжёлые файлы: кэшируем в фоне, чтобы не блокировать установку SW
+const HEAVY_ASSETS = [
+  './audio/premium.mp4'
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(ASSETS_TO_CACHE);
+      // best-effort, не валим установку если не удалось
+      await Promise.allSettled(HEAVY_ASSETS.map((url) => cache.add(url)));
     })
   );
   self.skipWaiting();
@@ -79,29 +85,61 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys().then((cacheNames) =>
+      Promise.all(cacheNames.map((name) => (name !== CACHE_NAME ? caches.delete(name) : undefined)))
+    )
   );
   self.clients.claim();
 });
 
+// Поддержка Range-запросов (видео/аудио) из кэша
+async function rangeResponse(request, response) {
+  const range = request.headers.get('range');
+  if (!range || response.status !== 200) return response;
+  const buf = await response.arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  let start = m && m[1] ? parseInt(m[1], 10) : 0;
+  let end = m && m[2] ? parseInt(m[2], 10) : buf.byteLength - 1;
+  end = Math.min(end, buf.byteLength - 1);
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') || 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+      'Content-Length': String(end - start + 1),
+    },
+  });
+}
+
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  const isMedia = /\.(mp3|mp4|webm)$/i.test(new URL(req.url).pathname);
+
+  if (isMedia) {
+    // cache-first для медиа
+    event.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((cached) =>
+        cached ? rangeResponse(req, cached) : fetch(req)
+      )
+    );
+    return;
+  }
+
+  // network-first для остального: свежий код, офлайн — из кэша
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      // Return cached version or fetch from network
-      return response || fetch(event.request);
-    }).catch(() => {
-      // Fallback for failed network requests when offline (optional)
-      if (event.request.mode === 'navigate') {
-        return caches.match('./index.html');
-      }
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))
+      )
   );
 });
