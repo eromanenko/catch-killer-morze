@@ -19,6 +19,10 @@ const qrActions = [
     { match: ['tompson'], action: 'audio', id: 'audio-tompson' },
     { match: ['frost'], action: 'audio', id: 'audio-frost' },
     { match: ['vv', 'valdemar'], action: 'audio', id: 'audio-valdemar' },
+    { match: ['alicehb'], action: 'tab', target: '#alice' },
+    { match: ['starsfrom', 'may3'], action: 'tab', target: '#horoscope' },
+    { match: ['bcpremium'], action: 'tab', target: '#premium' },
+    { match: ['marinaaudio5', 'marina'], action: 'audio', id: 'audio-marina' },
     { match: ['finalaudio5', 'final'], action: 'audio', id: 'audio-final' },
 ];
 
@@ -35,7 +39,7 @@ $(document).ready(function () {
 });
 
 function stopAllAudio() {
-    $('audio').each(function () {
+    $('audio, video').each(function () {
         this.pause();
         this.currentTime = 0;
     });
@@ -93,7 +97,7 @@ function onScanSuccess(decodedText, decodedResult) {
                     const offsetTop = group[0].getBoundingClientRect().top + window.scrollY - 100;
                     window.scrollTo({ top: offsetTop, behavior: 'smooth' });
                 }
-                audioElem.play();
+                audioElem.play().catch(e => console.error(e));
             }
         }
     }

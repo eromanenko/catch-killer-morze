@@ -1,0 +1,58 @@
+@font-face { font-family: 'Oswald'; font-style: normal; font-display: swap; font-weight: 300 700; src: url('../assets/premium/Oswald-VariableFont_wght.woff2') format('woff2'); }
+#premium { --pr-blue: #42448c; --pr-light: #f4f4f4; background: #7a7b8e; font-family: 'Oswald', Arial, Helvetica, sans-serif; padding: 20px 0; }
+#premium, #premium * { box-sizing: border-box; font-family: 'Oswald', Arial, Helvetica, sans-serif; }
+#premium p { margin: 0; }
+#premium img { width: 100%; height: auto; }
+#premium .pr-page { position: relative; display: flex; flex-direction: column; padding: 20px; background: #fff; box-shadow: 0 0 15px 5px #00000033; max-width: 1320px; margin: 0 auto; }
+#premium .pr-page::before { content: ''; position: absolute; inset: 0; background: url('../assets/premium/fon.webp') no-repeat center / cover; opacity: .7; }
+#premium .pr-header { position: relative; z-index: 5; height: 210px; background: var(--pr-blue); padding-top: 9px; }
+#premium .pr-header-line { height: 2px; width: 100%; background: #fff; }
+#premium .pr-header-inner { margin: 9px 0; width: 100%; height: calc(100% - 22px); display: flex; justify-content: center; gap: 25px; border-top: 9px solid #fff; border-bottom: 9px solid #fff; padding: 15px 0; }
+#premium .pr-logo { height: 100%; width: auto; }
+#premium h1 { position: relative; z-index: 5; margin: 0; max-width: 300px; width: min-content; font-size: 52px; color: #fff; line-height: 1.2; height: 100%; display: flex; align-items: center; text-transform: uppercase; }
+#premium h2 { position: relative; padding-bottom: 25px; margin: 0; font-size: 36px; color: var(--pr-blue); line-height: 1.1; text-transform: uppercase; border-bottom: 4px solid var(--pr-blue); }
+#premium .pr-content { display: flex; position: relative; z-index: 5; margin: 20px 0; width: 100%; }
+#premium .pr-left, #premium .pr-right { width: calc(50% - 1px); }
+#premium .pr-left { border-right: 2px solid var(--pr-blue); display: flex; flex-direction: column; align-items: center; }
+#premium .pr-form { display: flex; flex-direction: column; gap: 25px; border-bottom: 2px solid var(--pr-blue); padding: 20px 0 50px; width: 100%; align-items: center; }
+#premium input { max-width: 330px; width: 100%; border: 2px solid var(--pr-blue); padding: 10px 0; text-align: center; background: var(--pr-light); font-size: 20px; line-height: 1; font-weight: 300; height: 50px; -webkit-appearance: none; appearance: none; border-radius: 0; }
+#premium input::placeholder { color: #000; }
+#premium .pr-btn { max-width: 330px; width: 100%; height: 50px; position: relative; background: var(--pr-blue); color: var(--pr-light); display: flex; justify-content: center; align-items: center; font-size: 16px; font-weight: 400; text-transform: uppercase; border: none; cursor: pointer; }
+#premium .pr-btn::before { content: ''; position: absolute; top: 6px; bottom: 6px; left: 4px; right: 4px; border: 2px solid var(--pr-light); pointer-events: none; }
+#premium .pr-hint { display: flex; flex-direction: column; padding-top: 50px; align-items: center; width: 100%; }
+#premium .pr-hint p { margin-bottom: 25px; font-size: 20px; text-transform: uppercase; line-height: 1.5; width: 100%; max-width: 350px; text-align: center; }
+#premium #premiumAlert { margin-top: 20px; padding: 10px 25px; font-size: 20px; width: fit-content; opacity: 0; transition: .3s all ease-in-out; height: 50px; display: block; }
+#premium #premiumAlert.error { color: #c42323; background: #ff797933; opacity: 1; }
+#premium #premiumAlert.hint { color: #506847; background: #56c36333; opacity: 1; }
+#premium .pr-right { padding-top: 20px; padding-left: 40px; }
+#premium .pr-right p { font-size: 20px; line-height: 1; margin-top: 25px; text-transform: uppercase; }
+#premium .pr-video { margin-top: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding-top: 15px; aspect-ratio: 16/9; width: 100%; gap: 20px; }
+#premium .pr-video::after { position: absolute; inset: 0; content: ''; z-index: 1; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); pointer-events: none; }
+#premium .pr-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: grayscale(1); }
+#premium .pr-lock { width: 60px; height: 60px; z-index: 5; position: relative; }
+#premium .pr-video span { display: block; width: fit-content; color: #fff; font-size: 20px; line-height: 1; z-index: 5; position: relative; }
+#premium .pr-center { width: 100%; display: flex; flex-direction: column; align-items: center; }
+#premium .pr-center p { color: var(--pr-blue); font-size: 20px; line-height: 1; text-align: center; width: 100%; text-transform: uppercase; margin: 0 0 10px; }
+#premium .pr-center p:last-of-type { border-bottom: 4px solid var(--pr-blue); padding-bottom: 30px; }
+#premium .pr-center p { font-weight: 300; }
+#premium .pr-center p.pr-bold { font-weight: 600; }
+#premium .pr-center .pr-video { max-width: 700px; margin-top: 35px; margin-bottom: 35px; padding: 0; }
+#premium .pr-center .pr-video video { width: 100%; height: 100%; position: relative; z-index: 0; background: #000; }
+#premium .pr-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; display: flex; align-items: center; justify-content: center; width: 75px; height: 75px; border-radius: 50%; background: var(--pr-light); transition: .3s ease-in-out all; cursor: pointer; }
+#premium .pr-play svg { margin-left: 4px; }
+#premium .pr-video:hover .pr-play { opacity: .8; }
+#premium .pr-center .pr-video::after { transition: opacity .3s ease-in-out; opacity: 1; }
+#premium .pr-center .pr-video.played::after { opacity: 0; }
+@media (max-width: 991px) { #premium .pr-left { width: calc(40% - 1px); margin-right: 15px; } #premium .pr-right { width: calc(60% - 1px); padding-left: 15px; } }
+@media (max-width: 768px) { #premium .pr-content { flex-direction: column; } #premium .pr-left { width: 100%; margin-right: 0; border-right: none; } #premium .pr-right { width: 100%; padding-left: 0; } }
+@media (max-width: 575px) { #premium #premiumAlert { min-height: 50px; height: auto; text-align: center; } #premium h2 { font-size: 28px; font-weight: 400; } }
+@media (max-width: 480px) {
+  #premium { padding: 10px 0; }
+  #premium h1 { font-size: 32px; }
+  #premium .pr-header { height: 120px; padding-top: 5px; }
+  #premium .pr-header-line { height: 1px; }
+  #premium .pr-header-inner { margin: 5px 0; height: calc(100% - 12px); gap: 15px; border-top: 5px solid #fff; border-bottom: 5px solid #fff; padding: 10px 0; }
+  #premium .pr-page { padding: 10px; }
+  #premium input, #premium .pr-btn { max-width: unset; }
+  #premium .pr-lock { width: 30px; height: 30px; }
+}

@@ -26,6 +26,8 @@
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=PT+Mono&display=swap">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/phone.css">
+  <link rel="stylesheet" href="./css/alice.css">
+  <link rel="stylesheet" href="./css/premium.css">
 
   <script type="text/javascript" src="./js/jquery-4.0.0.slim.min.js"></script>
 </head>
@@ -49,6 +51,14 @@
                 <a class="nav-link" data-name="Опись" data-bs-toggle="tab" data-bs-target="#opis" type="button"
                   role="tab">Опись</a>
               </li>
+              <li class="nav-item" style="display:none">
+                <a class="nav-link" data-name="Гороскоп" data-bs-toggle="tab" data-bs-target="#horoscope" type="button"
+                  role="tab">Гороскоп</a>
+              </li>
+              <li class="nav-item" style="display:none"><a class="nav-link" data-name="Алиса" data-bs-toggle="tab"
+                  data-bs-target="#alice" type="button" role="tab">Алиса</a></li>
+              <li class="nav-item" style="display:none"><a class="nav-link" data-name="Premium" data-bs-toggle="tab"
+                  data-bs-target="#premium" type="button" role="tab">Premium</a></li>
               <li class="nav-item">
                 <a class="nav-link" data-name="Телефон" data-bs-toggle="tab" data-bs-target="#phone" type="button"
                   role="tab">Телефон</a>
@@ -1232,6 +1242,7 @@
                             <div class="hint-group">
                               <h3>Конверт Гримм:</h3>
                               <audio controls src="./audio/grim.mp3" type="audio/mp3" id="audio-grim"></audio>
+                              <audio controls src="./audio/marina_m.mp3" type="audio/mp3" id="audio-marina"></audio>
                               <ul>
                                 <li>Фото Габриэль Гримм</li>
                                 <li>Фото Генриетты Гримм</li>
@@ -1304,6 +1315,102 @@
                   </div>
                 </div>
 
+                <div id="horoscope" class="tab-pane fade" role="tabpanel">
+                  <div class="container">
+                    <h2>Астрологический прогноз на 3 мая</h2>
+                    <div id="horoscope-list"></div>
+                  </div>
+                </div>
+                <div id="alice" class="tab-pane fade" role="tabpanel">
+                  <div class="alice-flags"></div>
+                  <div class="alice-container">
+                    <div class="login_wrapper">
+                      <h1 aria-label="Алисе Арчер 7 лет"><img src="./assets/alice/title.webp" alt="ДР"></h1>
+                      <div class="title_text_box">
+                        <div class="title_text" id="alice-title">Чтобы узнать подробности о моём дне рождения, введи
+                          секретный код в поле ниже</div>
+                      </div>
+                      <div class="login_form" id="alice-login">
+                        <div class="input_wrapper">
+                          <label class="form-label">Введите код доступа:</label>
+                          <div class="squares-container" id="aliceSquares"></div>
+                          <div id="aliceErrorMsg"></div>
+                        </div>
+                        <button type="button" id="aliceSubmit" class="btn-olive">Войти</button>
+                        <div class="dracon_wrapper"><img src="./assets/alice/dracon.webp" alt="Дракон"></div>
+                      </div>
+                      <div id="alice-konvert">
+                        <div class="konvert">
+                          <div class="text_wrapper">
+                            <div class="konvert_title">Я праздную свой день рождения</div>
+                            <div class="text_body">
+                              <span class="item1">Когда:</span>
+                              <p>18 мая с 18:00 до 21:00</p>
+                              <span class="item2">Где:</span>
+                              <p>У нас дома, звонить в квартиру "Арчеры"</p>
+                              <span class="item3">Дресскод:</span>
+                              <p>Принцессы и драконы</p>
+                              <div class="footer_text">Если у вас остались вопросы по поводу предстоящего праздника, вы
+                                можете позвонить моей маме Анне: <b>+5506203050</b></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="img_wrapper"><img src="./assets/alice/konvert.webp" alt="konvert"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="premium" class="tab-pane fade" role="tabpanel">
+                  <div class="container">
+                    <div class="pr-page">
+                      <div class="pr-header">
+                        <div class="pr-header-line"></div>
+                        <div class="pr-header-inner">
+                          <img class="pr-logo" width="110" height="131" src="./assets/premium/logo.webp" alt="Лого">
+                          <h1>Хроники Бёрдхилла</h1>
+                        </div>
+                      </div>
+                      <div id="premium-login" class="pr-content">
+                        <div class="pr-left">
+                          <form class="pr-form" onsubmit="return false">
+                            <input type="text" name="name" placeholder="Логин" aria-label="Логин" autocomplete="off"
+                              autocapitalize="off">
+                            <input type="text" name="pass" placeholder="Пароль" aria-label="Пароль" autocomplete="off"
+                              autocapitalize="off">
+                            <button type="button" id="premiumSubmit" class="pr-btn">Войти в личный кабинет</button>
+                          </form>
+                          <div class="pr-hint">
+                            <p>Если вы забыли пароль, воспользуйтесь подсказкой</p>
+                            <button type="button" id="premiumHint" class="pr-btn">Запросить подсказку</button>
+                          </div>
+                          <div id="premiumAlert"></div>
+                        </div>
+                        <div class="pr-right">
+                          <h2>В Бёрдхилле совершено&nbsp;преступление!</h2>
+                          <p>Смотрите эксклюзивное видео прямо сейчас</p>
+                          <div class="pr-video">
+                            <img class="pr-poster" src="./assets/premium/poster.webp" alt="Постер">
+                            <span>Пожалуйста, войдите в личный кабинет</span>
+                            <img class="pr-lock" src="./assets/premium/lock.webp" alt="Замок">
+                          </div>
+                        </div>
+                      </div>
+                      <div id="premium-logged" class="pr-content" style="display:none">
+                        <div class="pr-center">
+                          <p class="pr-bold">Утренний премиум-выпуск</p>
+                          <p>Ужасное преступление совершено в Бёрдхилле</p>
+                          <div class="pr-video">
+                            <video id="video-premium" playsinline preload="none" poster="./assets/premium/poster.webp"
+                              src="./audio/premium.mp4" type="video/mp4"></video>
+                            <div class="pr-play"><svg width="28" height="32" viewBox="0 0 28 32">
+                                <path d="M0 0 L28 16 L0 32 Z" fill="#42448c" />
+                              </svg></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div id="phone" class="tab-pane fade" role="tabpanel" aria-labelledby="phone-tab">
                   <div class="container">
                     <div class="row">
@@ -1369,6 +1476,9 @@
     </section>
   </main>
   <script src="./js/answers.js"></script>
+  <script src="./js/horoscope.js"></script>
+  <script src="./js/alice.js"></script>
+  <script src="./js/premium.js"></script>
   <script>
     // Простой jQuery для табов
     $(document).ready(function () {
@@ -1623,7 +1733,7 @@
       });
     }
   </script>
-  <div class="app-version">v0.8.4</div>
+  <div class="app-version">v0.9.0</div>
 </body>
 
 </html>
