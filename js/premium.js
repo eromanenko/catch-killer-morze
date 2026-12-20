@@ -1,6 +1,7 @@
 (function () {
   const LOGIN = 'татоп';
   const PASS = 'пеликанстрит6';
+  const STORAGE_KEY = 'premium_unlocked';
   const norm = function (s) { return (s || '').replace(/\s+/g, '').toLowerCase(); };
 
   $(function () {
@@ -11,6 +12,15 @@
     const $pass = $root.find('input[name="pass"]');
     let timer = null;
 
+    function showUnlocked() {
+      $('#premium-login').hide();
+      $('#premium-logged').css('display', 'flex');
+    }
+
+    if (localStorage.getItem(STORAGE_KEY) === '1') {
+      showUnlocked();
+    }
+
     function showError(msg) {
       $alert.removeClass('hint error').text(msg).addClass('error');
       clearTimeout(timer);
@@ -20,8 +30,8 @@
     function handleLogin(e) {
       e.preventDefault();
       if (norm($name.val()) === LOGIN && norm($pass.val()) === PASS) {
-        $('#premium-login').hide();
-        $('#premium-logged').css('display', 'flex');
+        localStorage.setItem(STORAGE_KEY, '1');
+        showUnlocked();
       } else {
         showError('Неверный логин или пароль');
       }

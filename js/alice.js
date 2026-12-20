@@ -1,6 +1,7 @@
 (function () {
   const TOTAL = 7;
   const CODE = 'ВЖСЛОДА';
+  const STORAGE_KEY = 'alice_unlocked';
   // латинские двойники -> кириллица
   const LOOKALIKE = { A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х' };
   const norm = function (ch) { ch = ch.toUpperCase(); return LOOKALIKE[ch] || ch; };
@@ -51,14 +52,23 @@
       errTimer = setTimeout(function () { $err.hide(); }, 2300);
     }
 
+    function showUnlocked() {
+      $('#alice-login').hide();
+      $('#alice-konvert').css('display', 'flex');
+      $('#alice-title').text('Ура! Вы ввели правильный код и теперь можете узнать все подробности о моём дне рождения:');
+    }
+
+    if (localStorage.getItem(STORAGE_KEY) === '1') {
+      showUnlocked();
+    }
+
     function submit() {
       let code = '';
       $c.find('.square-input').each(function () { code += $(this).val(); });
       if (code.length < TOTAL) { showError('Введите все 7 символов'); return; }
       if (code === CODE) {
-        $('#alice-login').hide();
-        $('#alice-konvert').css('display', 'flex');
-        $('#alice-title').text('Ура! Вы ввели правильный код и теперь можете узнать все подробности о моём дне рождения:');
+        localStorage.setItem(STORAGE_KEY, '1');
+        showUnlocked();
       } else {
         showError('Неверный код');
         $c.find('.square-input').val('').removeClass('active');
