@@ -1485,39 +1485,76 @@
   <script>
     // Простой jQuery для табов
     $(document).ready(function () {
+      var HIDDEN_TABS = ['#horoscope', '#alice', '#premium'];
+      var lastVisibleTab = localStorage.getItem('lastVisibleTab') || '#check_versions';
+      if (HIDDEN_TABS.indexOf(lastVisibleTab) !== -1) {
+        lastVisibleTab = '#check_versions';
+      }
+      var hiddenHistoryPushed = false;
 
-      $('.nav-link[data-bs-toggle="tab"]').on('click', function (e) {
-        e.preventDefault();
-        var target = $(this).data('bs-target');
-        var navItem = $(this).closest('.nav-item');
+      function activateTab(target, fromPopstate) {
+        var tabLink = $('.nav-link[data-bs-toggle="tab"][data-bs-target="' + target + '"]');
+        if (!tabLink.length) return;
+
+        $('video').each(function () {
+          this.pause();
+        });
 
         $('.nav-link[data-bs-toggle="tab"]').removeClass('active');
         $('.nav-item').removeClass('active');
-
         $('.tab-pane').removeClass('show active');
 
-        $(this).addClass('active');
+        tabLink.addClass('active');
+        tabLink.closest('.nav-item').addClass('active');
         $(target).addClass('show active');
-        navItem.addClass('active');
 
         localStorage.setItem('activeTab', target);
+
+        var isHidden = HIDDEN_TABS.indexOf(target) !== -1;
+        if (isHidden) {
+          $('#close-hidden-tab').show();
+          window.scrollTo(0, 0);
+          if (!fromPopstate) {
+            if (!hiddenHistoryPushed) {
+              history.pushState({ hiddenTab: target }, '', window.location.href);
+              hiddenHistoryPushed = true;
+            } else {
+              history.replaceState({ hiddenTab: target }, '', window.location.href);
+            }
+          }
+        } else {
+          $('#close-hidden-tab').hide();
+          lastVisibleTab = target;
+          localStorage.setItem('lastVisibleTab', target);
+          hiddenHistoryPushed = false;
+        }
+      }
+
+      $('.nav-link[data-bs-toggle="tab"]').on('click', function (e) {
+        e.preventDefault();
+        activateTab($(this).data('bs-target'), false);
+      });
+
+      $('#close-hidden-tab').on('click', function () {
+        if (hiddenHistoryPushed) {
+          history.back();
+        } else {
+          activateTab(lastVisibleTab, true);
+        }
+      });
+
+      window.addEventListener('popstate', function () {
+        var activePane = $('.tab-pane.active').attr('id');
+        if (activePane && HIDDEN_TABS.indexOf('#' + activePane) !== -1) {
+          hiddenHistoryPushed = false;
+          activateTab(lastVisibleTab, true);
+        }
       });
 
       // Восстанавливаем активную вкладку при загрузке страницы
       var savedTab = localStorage.getItem('activeTab');
       if (savedTab) {
-        // Убираем активные классы
-        $('.nav-link[data-bs-toggle="tab"]').removeClass('active');
-        $('.nav-item').removeClass('active');
-        $('.tab-pane').removeClass('show active');
-
-        // Активируем сохраненную вкладку
-        var tabLink = $('.nav-link[data-bs-toggle="tab"][data-bs-target="' + savedTab + '"]');
-        if (tabLink.length) {
-          tabLink.addClass('active');
-          tabLink.closest('.nav-item').addClass('active');
-          $(savedTab).addClass('show active');
-        }
+        activateTab(savedTab, false);
       }
       //бургер
       const burger = $('#burgerToggle');
@@ -1743,7 +1780,8 @@
       });
     }
   </script>
-  <div class="app-version">v0.9.3</div>
+  <button type="button" id="close-hidden-tab" class="btn red_btn" aria-label="Закрыть">✕ Закрыть</button>
+  <div class="app-version">v0.9.4</div>
 </body>
 
 </html>
