@@ -44,7 +44,12 @@
       if (e.key === 'ArrowRight' && idx < TOTAL) at(idx + 1).focus();
     });
 
-    function showError(msg) { $err.stop(true, true).text(msg).show(); setTimeout(function () { $err.hide(); }, 2300); }
+    let errTimer = null;
+    function showError(msg) {
+      clearTimeout(errTimer);
+      $err.text(msg).show();
+      errTimer = setTimeout(function () { $err.hide(); }, 2300);
+    }
 
     function submit() {
       let code = '';

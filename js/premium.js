@@ -1,7 +1,7 @@
 (function () {
   const LOGIN = 'татоп';
   const PASS = 'пеликанстрит6';
-  const norm = function (s) { return (s || '').trim().toLowerCase(); };
+  const norm = function (s) { return (s || '').replace(/\s+/g, '').toLowerCase(); };
 
   $(function () {
     const $root = $('#premium');
@@ -17,16 +17,18 @@
       timer = setTimeout(function () { $alert.removeClass('error'); }, 2000);
     }
 
-    $('#premiumSubmit').on('click', function (e) {
+    function handleLogin(e) {
       e.preventDefault();
       if (norm($name.val()) === LOGIN && norm($pass.val()) === PASS) {
-        $('#premium-login').fadeOut(400, function () {
-          $('#premium-logged').fadeIn(400).css('display', 'flex');
-        });
+        $('#premium-login').hide();
+        $('#premium-logged').css('display', 'flex');
       } else {
         showError('Неверный логин или пароль');
       }
-    });
+    }
+
+    $('#premiumSubmit').on('click', handleLogin);
+    $root.find('.pr-form').on('submit', handleLogin);
 
     $('#premiumHint').on('click', function (e) {
       e.preventDefault();
@@ -42,10 +44,10 @@
     $root.on('click', '.pr-play', function () {
       const $btn = $(this);
       const video = $btn.siblings('video')[0];
-      $btn.fadeOut(300);
+      $btn.hide();
       $btn.closest('.pr-video').addClass('played');
       $(video).attr('controls', true);
-      video.play();
+      video.play().catch(function (err) { console.error(err); });
     });
   });
 })();

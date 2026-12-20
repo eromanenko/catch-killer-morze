@@ -1309,6 +1309,9 @@
                               </ul>
                             </div>
                           </div>
+                          <div class="reset-progress-wrapper">
+                            <button type="button" id="reset-progress-btn" class="btn red_btn">Сбросить прогресс</button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1557,6 +1560,13 @@
       $('.question-block').hide();
       $('#question-' + currentQ).show();
 
+      $('#reset-progress-btn').on('click', function () {
+        if (confirm('Вы уверены, что хотите сбросить весь прогресс? Все сохранённые ответы будут удалены.')) {
+          localStorage.clear();
+          window.location.reload();
+        }
+      });
+
     });
 
 
@@ -1733,7 +1743,7 @@
       });
     }
   </script>
-  <div class="app-version">v0.9.1</div>
+  <div class="app-version">v0.9.2</div>
 </body>
 
 </html>

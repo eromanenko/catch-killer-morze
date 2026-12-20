@@ -447,12 +447,49 @@ main {
   margin-bottom: 25px;
 }
 
+.reset-progress-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
 #phone {
   padding-top: 70px;
 }
 
 #phone_wrapper {
   min-width: 300px;
+}
+
+/* Horoscope */
+#horoscope {
+  padding-top: 90px;
+  padding-bottom: 210px;
+  min-height: 1200px;
+}
+
+#horoscope h2 {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.horoscope-item {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.horoscope-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.horoscope-item h3 {
+  margin-bottom: 6px;
+}
+
+.horoscope-item p {
+  margin: 0;
 }
 
 @media (max-width: 997px) {
@@ -492,6 +529,10 @@ main {
 
     #task {
       padding-bottom: 310px;
+    }
+
+    #horoscope {
+      padding-bottom: 280px;
     }
 
     #hint-result-text {
@@ -565,7 +606,8 @@ main {
     #opis,
     #check_versions,
     #task,
-    #phone {
+    #phone,
+    #horoscope {
       padding-top: 100px;
     }
 
@@ -623,6 +665,7 @@ main {
       margin-top: 0;
     }
   }
+}
 
 .app-version {
   position: fixed;
@@ -633,9 +676,3 @@ main {
   pointer-events: none;
   z-index: 9999;
 }
-
-/* Horoscope */
-#horoscope h2 { margin: 16px 0; text-align: center; }
-.horoscope-item { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(128,128,128,.3); }
-.horoscope-item h3 { margin-bottom: 6px; }
-.horoscope-item p { margin: 0; }
